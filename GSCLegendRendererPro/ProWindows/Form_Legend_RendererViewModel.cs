@@ -4310,7 +4310,10 @@ namespace GSCLegendRendererPro.ProWindows
 
                     //Add description and manage longer ones
                     Element newDescriptionElement = AddDescription(currentDescription, currentElementObject, new Tuple<double, double>(anchorPoint.Item1, currentElementObject.GetAnchorPoint().Y), currentElementName, false, currentStyle2);
-                    
+
+                    //Move in y axis else AddDescription doesn't align them properly
+                    MoveElement(newDescriptionElement, 0, -(currentElementObject.GetHeight() / 2.0), Anchor.TopLeftCorner);
+
                     double descriptionHeight = newDescriptionElement.GetHeight();
                     if (descriptionHeight > smallDescriptionHeight)
                     {
