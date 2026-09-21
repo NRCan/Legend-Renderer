@@ -3400,6 +3400,24 @@ namespace GSCLegendRendererPro.ProWindows
                 new ErrorService(AutomaticColumnsCalculationException).WriteToFile();
             }
         }
+
+        /// <summary>
+        /// From a given element, will return the anchor point from any position. The original
+        /// anchor type will be kept.
+        /// </summary>
+        /// <param name="inElement"></param>
+        /// <param name="fromAnchor"></param>
+        /// <returns></returns>
+        public Coordinate2D GetAnchorPoint(Element inElement, Anchor fromAnchor)
+        {
+            Anchor originalAnchor = inElement.GetAnchor();
+            inElement.SetAnchor(fromAnchor);
+            Coordinate2D fromAnchorPoint = inElement.GetAnchorPoint();
+            inElement.SetAnchor(originalAnchor);
+
+            return fromAnchorPoint;
+
+        }
         #endregion
 
         #region ADD GRAPHIC METHODS
@@ -3914,12 +3932,25 @@ namespace GSCLegendRendererPro.ProWindows
             {
                 if (currentElementObject != null && (currentElementName == Constants.Graphics.point || currentElementName == Constants.Graphics.pointAngle || currentElementName == Constants.Graphics.pointAngleLine))
                 {
+                    Element markerLabel1 = null;
+                    Element markerLabel2 = null;
+
                     //Build and symbolize marker element
                     Tuple<double, double> offset = null;
                     Element pointElement = BuildMarker(currentElementObject, currentElementName, currentOrder, currentStyle1, out offset);
 
                     //Set new anchor
-                    anchorPoint = new Tuple<double, double>(anchorPoint.Item1, anchorPoint.Item2 - ySpacing); //New anchor point with proper move inside it
+                    double anchorY = anchorPoint.Item2;
+                    if (lastElement != null)
+                    {
+                        double lastElementBottomY = GetAnchorPoint(lastElement, Anchor.BottomLeftCorner).Y;
+                        if (lastElementBottomY < anchorY)
+                        {
+                            anchorY = lastElementBottomY;
+                        }
+                    }
+
+                    anchorPoint = new Tuple<double, double>(anchorPoint.Item1, anchorY - ySpacing); //New anchor point with proper move inside it
                     SetPointFromAnchorType(pointElement, anchorPoint, offset);
 
                     //Add measurement value label
@@ -3941,7 +3972,7 @@ namespace GSCLegendRendererPro.ProWindows
                         {
                             currentLabel1Style = string.Empty;
                         }
-                        Element markerLabel1 = AddLabelAroundElement(currentLabel1, pointElement, anchorPoint, placement, currentLabel1Style);
+                        markerLabel1 = AddLabelAroundElement(currentLabel1, pointElement, anchorPoint, placement, currentLabel1Style);
 
                         //Add second label if any
                         if (currentLabel2 != null && currentLabel2 != string.Empty && currentLabel2 != " ")
@@ -3951,20 +3982,27 @@ namespace GSCLegendRendererPro.ProWindows
                                 currentLabel2Style = string.Empty;
                             }
 
-                            AddLabelAroundElement(currentLabel2, markerLabel1, anchorPoint, Constants.Styles.MarkerLabelPositioning.RightAboveCenter, currentLabel2Style, placement);
+                            markerLabel2 = AddLabelAroundElement(currentLabel2, markerLabel1, anchorPoint, Constants.Styles.MarkerLabelPositioning.RightAboveCenter, currentLabel2Style, placement);
                         }
+
                     }
 
                     //Add Description
                     Element newDescriptionElement = AddDescription(currentDescription, pointElement, anchorPoint, lastElementType, true, currentStyle2);
+
+                    //Move lines in y axis else AddDescription doesn't align them properly
+                    PositionElement(newDescriptionElement, newDescriptionElement.GetAnchorPoint().X, anchorPoint.Item2, Anchor.LeftMidPoint);
+
                     double descriptionHeight = newDescriptionElement.GetHeight();
                     if (descriptionHeight > smallDescriptionHeightLine)
                     {
+                        Coordinate2D markerAnchor = GetAnchorPoint(currentElementObject, Anchor.TopLeftCorner);
+                        PositionElement(newDescriptionElement, newDescriptionElement.GetAnchorPoint().X, markerAnchor.Y, Anchor.TopLeftCorner);
+
                         //Reset anchor point for next element
                         double descriptionAdjustement = descriptionHeight - Constants.YSpacings.markerMeanHeight;
 
                         anchorPoint = new Tuple<double, double>(anchorPoint.Item1, anchorPoint.Item2 - descriptionAdjustement); //New anchor point with proper move inside it
-
                     }
                 }
             }
@@ -4134,12 +4172,6 @@ namespace GSCLegendRendererPro.ProWindows
                         //Reset anchor point for next element
                         anchorPoint = new Tuple<double, double>(anchorPoint.Item1, anchorPoint.Item2 - descriptionAdjustement); //New anchor point with proper move inside it
 
-                        //Edge case, if symbol is a single line, center it on the long description 
-                        if (currentElementName == Constants.Graphics.line)
-                        {
-                            MoveElement(currentElementObject, 0, -((newDescriptionElement.GetHeight() / 2.0) - (newDescriptionElement.GetAnchorPoint().Y - currentElementObject.GetAnchorPoint().Y)));
-                        }
-
                     }
 
                 }
@@ -4161,25 +4193,18 @@ namespace GSCLegendRendererPro.ProWindows
                 if (currentElementObject != null && (currentElementName == Constants.Graphics.overlay || 
                     currentElementName == Constants.Graphics.blob || currentElementName == Constants.Graphics.overlay_cut))
                 {
+                    //GLITCH - All line graphics are set to center point anchor and are copied as bottom left, force it back
+                    currentElementObject.SetAnchor(Anchor.TopLeftCorner);
 
                     //Set new anchor
                     anchorPoint = new Tuple<double, double>(anchorPoint.Item1, anchorPoint.Item2 - ySpacing); //New anchor point with proper move inside it
-
-                    //EDGE CASE - overlay cut gets copied from template with lower left anchor...
-                    if (currentElementName == Constants.Graphics.overlay_cut)
-                    {
-                        currentElementObject.SetAnchor(Anchor.TopLeftCorner);
-                    }
-
                     PositionElement(currentElementObject, anchorPoint.Item1, anchorPoint.Item2);
 
                     //Move on x axis smaller symbols and those that have a different anchor
                     if (currentElementName == Constants.Graphics.blob)
                     {
-                        MoveElement(currentElementObject, (xSpacings.ELEMENT_WIDTH / 2.0), 0, Anchor.LeftMidPoint);
-
-                        //Mimic anchor point of other polygons and units
-                        currentElementObject.SetAnchor(Anchor.TopLeftCorner);
+                        //MoveElement(currentElementObject, (xSpacings.ELEMENT_WIDTH / 2.0), 0, Anchor.CenterPoint);
+                        PositionElement(currentElementObject, anchorPoint.Item1 + (xSpacings.ELEMENT_WIDTH / 2.0), anchorPoint.Item2, Anchor.CenterPoint);
                     }
 
                     //Symbolize
@@ -4280,6 +4305,7 @@ namespace GSCLegendRendererPro.ProWindows
                             }
 
                             //Set new anchor
+                            //offset = new Tuple<double, double>(offset.Item1, offset.Item2 - currentElementObject.GetHeight() / 2.0);
                             SetPointFromAnchorType(symAreaPointElement, anchorPoint, offset);
 
                         }
@@ -4311,17 +4337,25 @@ namespace GSCLegendRendererPro.ProWindows
                     //Add description and manage longer ones
                     Element newDescriptionElement = AddDescription(currentDescription, currentElementObject, new Tuple<double, double>(anchorPoint.Item1, currentElementObject.GetAnchorPoint().Y), currentElementName, false, currentStyle2);
 
-                    //Move in y axis else AddDescription doesn't align them properly
-                    MoveElement(newDescriptionElement, 0, -(currentElementObject.GetHeight() / 2.0), Anchor.TopLeftCorner);
 
                     double descriptionHeight = newDescriptionElement.GetHeight();
-                    if (descriptionHeight > smallDescriptionHeight)
+                    if (descriptionHeight > smallDescriptionHeight || 
+                        (currentElementName == Constants.Graphics.blob && descriptionHeight > Constants.YSpacings.smallDescriptionHeightLimitLines))
                     {
-
                         //Reset anchor point for next element
                         double descriptionAdjustement = descriptionHeight - currentElementObject.GetHeight();
                         anchorPoint = new Tuple<double, double>(anchorPoint.Item1, anchorPoint.Item2 - descriptionAdjustement); //New anchor point with proper move inside it
 
+                        //Move in y axis else AddDescription doesn't align them properly
+                        Coordinate2D overlayAnchor = GetAnchorPoint(currentElementObject, Anchor.TopLeftCorner);
+                        PositionElement(newDescriptionElement, newDescriptionElement.GetAnchorPoint().X, overlayAnchor.Y, Anchor.TopLeftCorner);
+                    }
+
+                    //EDGE CASE - Description with blobs
+                    if (currentElementName == Constants.Graphics.blob && descriptionHeight <= Constants.YSpacings.smallDescriptionHeightLimitLines)
+                    {
+                        Coordinate2D blobAnchor = GetAnchorPoint(currentElementObject, Anchor.CenterPoint);
+                        PositionElement(newDescriptionElement, newDescriptionElement.GetAnchorPoint().X, blobAnchor.Y, Anchor.LeftMidPoint);
                     }
                 }
 
