@@ -28,6 +28,7 @@ using System.Drawing.Imaging;
 using System.Globalization;
 using System.Linq;
 using System.Linq.Expressions;
+using System.Numerics;
 using System.Reflection.Metadata;
 using System.Text;
 using System.Threading.Tasks;
@@ -1136,6 +1137,9 @@ namespace GSCLegendRendererPro.ProWindows
                 {
                     ILayoutPane layoutPane = currentActivePane as ILayoutPane;
 
+                    //To validate against
+                    string templateLayoutName = Constants.Assets.pageLayoutTemplateFile.Split(".")[0];
+
                     if (layoutPane == null)
                     {
                         //First case - Layout already activated
@@ -1143,7 +1147,7 @@ namespace GSCLegendRendererPro.ProWindows
                         foreach (Pane pane in panes)
                         {
                             ILayoutPane lPane = pane as ILayoutPane;
-                            if (lPane != null)
+                            if (lPane != null && lPane.LayoutView.Layout.Name != templateLayoutName)
                             {
 
                                 //Keep for later use
@@ -1172,7 +1176,7 @@ namespace GSCLegendRendererPro.ProWindows
 
                                 });
 
-                                if (firstFoundLayout != null)
+                                if (firstFoundLayout != null && firstFoundLayout.Name != templateLayoutName)
                                 {
                                     //Keep for later use
                                     pPage = firstFoundLayout;
