@@ -152,6 +152,11 @@ namespace GSCLegendRendererPro.ProWindows
         public List<string> heading5Text { get; set; } //Will be used to detect heading 5 elements, which will see their description made italic and indented of 10 points
         public bool isCGMTemplateMXD { get; set; } //Will be used to prevent legend grouping in a CGM template to prevent weird behavior.
 
+        private static ParallelOptions _parallelOptions = new()
+        {
+            MaxDegreeOfParallelism = 10
+        };
+
         #endregion
 
         #region UI PROPERTIES
@@ -2300,28 +2305,37 @@ namespace GSCLegendRendererPro.ProWindows
         /// <returns></returns>
         private async Task GroupLegendElements()
         {
-            List<Element> groupedElements = pPage.GetElements().Where(x => x is GroupElement).ToList();
+            List<Element> groupedElements = new List<Element>();
+            if (_legendFasterResult)
+            {
+                //Get everything, else some items might not have been grouped properly
+                groupedElements = pPage.GetElements().ToList();
+            }
+            else
+            {
+                groupedElements = pPage.GetElements().Where(x => x is GroupElement).ToList();
+            }
             List<Element> desiredGroupedElements = new List<Element>();
 
             //Validate that groups are associated to legend and not something else by the user
-            foreach (Element element in groupedElements)
+            await Parallel.ForEachAsync(groupedElements, _parallelOptions, async (element, token) =>
             {
                 double elementOrder = 0.0;
                 if (double.TryParse(element.Name.Split(" ")[0], out elementOrder))
                 {
                     desiredGroupedElements.Add(element);
                 }
-            }
+            });
 
             //Need to select elements first
-            pPage.SelectElements(desiredGroupedElements);
+            //pPage.SelectElements(desiredGroupedElements);
 
             await QueuedTask.Run(() =>
             {
                 try
                 {
                     //Group
-                    ElementFactory.Instance.CreateGroupElement(pPage, pPage.GetSelectedElements(), Properties.Resources.LegendGroupName, false);
+                    ElementFactory.Instance.CreateGroupElement(pPage, desiredGroupedElements, Properties.Resources.LegendGroupName, false);
                 }
                 catch (Exception GroupLegendElementsException)
                 {
