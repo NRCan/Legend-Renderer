@@ -45,7 +45,6 @@ using static ArcGIS.Desktop.Editing.Templates.EditingGroupTemplate;
 using static ArcGIS.Desktop.Internal.GeoProcessing.Controls.rtbEditor;
 using static GSCLegendRendererPro.Utilities.Layers;
 using static System.Net.Mime.MediaTypeNames;
-using Brushes = System.Windows.Media.Brushes;
 using Color = ArcGIS.Core.Internal.CIM.Color;
 using Envelope = ArcGIS.Core.Geometry.Envelope;
 using Field = ArcGIS.Core.Data.Field;
@@ -1884,7 +1883,7 @@ namespace GSCLegendRendererPro.ProWindows
         /// <param name="inText"></param>
         /// <param name="minHeight">A minimal height in case text is a bit bolder or bigger, used for heading for example</param>
         /// <returns></returns>
-        public double GetTextHeight_(string inText, double maxWidth, double minHeight = 0.0, double fontSize = 8.0)
+        public double GetTextHeight(string inText, double maxWidth, double resizeRatio = 1, double minHeight = 0.0, double fontSize = 8.0)
         {
             //Count total width of text
             double textWidth = 0.0;
@@ -1975,59 +1974,6 @@ namespace GSCLegendRendererPro.ProWindows
 
             return tHeight;
 
-        }
-
-        public double GetTextHeightFromWindowsMedia(string inText, double maxWidth, string fontFamiliy = "Arial", double minHeight = 0.0, double fontSize = 8.0)
-        {
-            double tHeight = 0.0;
-            try
-            {
-                //Adjust with possible font GSCGeology2015. Need to have bigger box
-                if (otherComponents.GEOLOGY_FONT_NAME != null && inText != null && inText.Contains(otherComponents.GEOLOGY_FONT_NAME))
-                {
-                    tHeight = tHeight + Constants.Fonts.geologyFontHeightAjustement;
-
-                    //Strip text of tags that could make it look longer then it is
-                    inText = inText.Replace(Constants.TextConfiguration.tagFont + '"' + otherComponents.GEOLOGY_FONT_NAME + '"' + ">", "");
-                }
-
-                //Strip text of tags that could make it look longer then it is
-                if (inText != null)
-                {
-                    inText = inText.Replace(Constants.TextConfiguration.tagAllCaps, "");
-                    inText = inText.Replace(Constants.TextConfiguration.tagBold, "");
-                    inText = inText.Replace(Constants.TextConfiguration.tagItalic, "");
-                    inText = inText.Replace(Constants.TextConfiguration.endTagAllCaps, "");
-                    inText = inText.Replace(Constants.TextConfiguration.endTagBold, "");
-                    inText = inText.Replace(Constants.TextConfiguration.endTagItalic, "");
-                    inText = inText.Replace(Constants.TextConfiguration.endTagFont, "");
-                }
-
-                //Create fake textblock that will adjust the height automatically
-                TextBlock textBlock = new TextBlock
-                { 
-                    Text = inText,
-                    FontFamily = new System.Windows.Media.FontFamily(fontFamiliy),
-                    FontSize = fontSize,
-                    Width = maxWidth,
-                    TextWrapping = TextWrapping.Wrap
-                };
-                textBlock.Measure(new System.Windows.Size(maxWidth, double.PositiveInfinity));
-
-                //Get new calculated height and validate against minimal height
-                tHeight = textBlock.DesiredSize.Height;
-
-                if (tHeight < minHeight)
-                {
-                    tHeight = minHeight;
-                }
-
-            }
-            catch (Exception GetTextHeightFromWindowsMediaException)
-            {
-                new ErrorService(GetTextHeightFromWindowsMediaException).WriteToFile();
-            }
-            return tHeight;
         }
 
         /// <summary>
@@ -2919,7 +2865,7 @@ namespace GSCLegendRendererPro.ProWindows
             }
 
             #region AddDescriptFromElement code
-            double wantedTextHeight = GetTextHeightFromWindowsMedia(dtElement.TextProperties.Text, descriptionWidth);
+            double calcualtedTextHeight = GetTextHeight(dtElement.TextProperties.Text, descriptionWidth, textResizeRatio);
 
             //Min height setting
             double smallDescHeight = smallDescriptionHeight;
@@ -4896,7 +4842,7 @@ namespace GSCLegendRendererPro.ProWindows
                         }
 
                         //Set width and height
-                        double wantedTextHeight = GetTextHeightFromWindowsMedia(currentDescription, columnWidth);
+                        double wantedTextHeight = GetTextHeight(currentDescription, columnWidth);
 
                         Coordinate2D lowerLeftNote = new Coordinate2D(anchorPoint.Item1, anchorPoint.Item2);
                         Coordinate2D upperRightNote = new Coordinate2D(anchorPoint.Item1 + columnWidth, anchorPoint.Item2 - wantedTextHeight);
