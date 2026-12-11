@@ -1802,8 +1802,10 @@ namespace GSCLegendRendererPro.ProWindows
                         }
 
                         //Special case for heading3
-                        if (fromElementType == Constants.Graphics.heading3 || fromElementType == Constants.Graphics.topNote || fromElementType == Constants.Graphics.note)
+                        if (fromElementType == Constants.Graphics.topNote || fromElementType == Constants.Graphics.note)
                         {
+                            //For example if 2 heading3 are needed but with lenghty text, we need to make sure there is 2mm between both, else like the other headers
+                            //the yspacing is calculated from an UpperLeft anchor which we then need to calculate with height of element + needed space in between (usually 5mm total)
                             y = fromElement.GetBounds().Height + Convert.ToDouble(ySpacingToElement.Split(' ')[0], CultureInfo.InvariantCulture);
                         }
                     }
@@ -3467,18 +3469,25 @@ namespace GSCLegendRendererPro.ProWindows
                         headingText = currentHeading + currentDescription;
                     }
 
-                    //EDGE CASE - Some headings are smaller in width and we need to compensate for font being capital case and bold
-                    if (currentElementName.Contains(Constants.Graphics.heading3) || currentElementName.Contains(Constants.Graphics.heading4))
-                    {
-                        resizeRatio = Constants.TextConfiguration.headingResizeRatio; 
-                    }
+                    ////EDGE CASE - Some headings are smaller in width and we need to compensate for font being capital case and bold
+                    //if (currentElementName.Contains(Constants.Graphics.heading3) || currentElementName.Contains(Constants.Graphics.heading4))
+                    //{
+                    //    resizeRatio = Constants.TextConfiguration.headingResizeRatio; 
+                    //}
 
                     calculateHeight = GetTextHeight(headingText, currentElementObject.GetWidth(), resizeRatio, Constants.TextConfiguration.lineHeight);
 
-                    SetRectangularPolygonFromAnchorTypeAndHeight(currentElementObject, anchorPoint, calculateHeight);
+                    //Reset enveloppe and anchor if there is a need for it (bigger headings)
+                    if (calculateHeight > originalHeight)
+                    {
+                        SetRectangularPolygonFromAnchorTypeAndHeight(currentElementObject, anchorPoint, calculateHeight);
 
-                    anchorPoint = new Tuple<double, double>(anchorPoint.Item1, anchorPoint.Item2 - (calculateHeight - originalHeight));
-
+                        //Current anchor already has ySpacing included, so we need to remove it to avoid double spacing
+                        ///For example if 2 heading3 are needed but with lenghty text, we need to make sure there is 2mm between both, else like the other headers
+                        ///the yspacing is calculated from an UpperLeft anchor which we then need to calculate with height of element + needed space in between (usually 5mm total)
+                        double realYSpacing = ySpacing - originalHeight;
+                        anchorPoint = new Tuple<double, double>(anchorPoint.Item1, (anchorPoint.Item2 + ySpacing) - (calculateHeight + realYSpacing));
+                    }
 
                     //Move in X
                     MoveElement(currentElementObject, xSpacing, 0);
