@@ -994,57 +994,58 @@ namespace GSCLegendRendererPro.ProWindows
         {
             Dictionary<int, double> arialCharacterWidth = new Dictionary<int, double>();
 
-            for (int i = 32; i <= 127; i++)
+            for (int i = 32; i <= 8400; i++)
             {
                 switch (i)
                 {
-                    case 39:
-                    case 106:
-                    case 108:
-                        arialCharacterWidth[i] = 0.1902;
-                        break;
-                    case 105:
-                    case 116:
-                        arialCharacterWidth[i] = 0.2526;
-                        break;
                     case 32:
+                        arialCharacterWidth[i] = 569.0 / 2048.0;
+                        break;
                     case 33:
-                    case 44:
-                    case 46:
-                    case 47:
-                    case 58:
-                    case 59:
-                    case 73:
-                    case 91:
-                    case 92:
-                    case 93:
-                    case 102:
-                    case 124:
-                        arialCharacterWidth[i] = 0.3144;
+                        arialCharacterWidth[i] = 569.0 / 2048.0;
                         break;
                     case 34:
-                    case 40:
-                    case 41:
-                    case 45:
-                    case 96:
-                    case 114:
-                    case 123:
-                    case 125:
-                        arialCharacterWidth[i] = 0.3768;
-                        break;
-                    case 42:
-                    case 94:
-                    case 118:
-                    case 120:
-                        arialCharacterWidth[i] = 0.4392;
-                        break;
-                    case 107:
-                    case 115:
-                    case 122:
-                        arialCharacterWidth[i] = 0.501;
+                        arialCharacterWidth[i] = 727.0 / 2048.0;
                         break;
                     case 35:
+                        arialCharacterWidth[i] = 1139.0 / 2048.0;
+                        break;
                     case 36:
+                        arialCharacterWidth[i] = 1139.0 / 2048.0;
+                        break;
+                    case 37:
+                        arialCharacterWidth[i] = 1821.0 / 2048.0;
+                        break;
+                    case 38:
+                        arialCharacterWidth[i] = 1366.0 / 2048.0;
+                        break;
+                    case 39:
+                        arialCharacterWidth[i] = 391.0 / 2048.0;
+                        break;
+                    case 40:
+                        arialCharacterWidth[i] = 682.0 / 2048.0;
+                        break;
+                    case 41:
+                        arialCharacterWidth[i] = 682.0 / 2048.0;
+                        break;
+                    case 42:
+                        arialCharacterWidth[i] = 797.0 / 2048.0;
+                        break;
+                    case 43:
+                        arialCharacterWidth[i] = 1196.0 / 2048.0;
+                        break;
+                    case 44:
+                        arialCharacterWidth[i] = 569.0 / 2048.0;
+                        break;
+                    case 45:
+                        arialCharacterWidth[i] = 682.0 / 2048.0;
+                        break;
+                    case 46:
+                        arialCharacterWidth[i] = 569.0 / 2048.0;
+                        break;
+                    case 47:
+                        arialCharacterWidth[i] = 569.0 / 2048.0;
+                        break;
                     case 48:
                     case 49:
                     case 50:
@@ -1055,71 +1056,298 @@ namespace GSCLegendRendererPro.ProWindows
                     case 55:
                     case 56:
                     case 57:
+                        arialCharacterWidth[i] = 1139.0 / 2048.0;
+                        break;
+                    case 58:
+                    case 59:
+                        arialCharacterWidth[i] = 569.0 / 2048.0;
+                        break;
+                    case 60:
+                    case 61:
+                    case 62:
+                        arialCharacterWidth[i] = 1196.0 / 2048.0;
+                        break;
                     case 63:
+                        arialCharacterWidth[i] = 1139.0 / 2048.0;
+                        break;
+                    case 64:
+                        arialCharacterWidth[i] = 2079.0 / 2048.0;
+                        break;
+                    case 65:
+                    case 66:
+                        arialCharacterWidth[i] = 1366.0 / 2048.0;
+                        break;
+                    case 67:
+                    case 68:
+                        arialCharacterWidth[i] = 1479.0 / 2048.0;
+                        break;
+                    case 69:
+                        arialCharacterWidth[i] = 1366.0 / 2048.0;
+                        break;
+                    case 70:
+                        arialCharacterWidth[i] = 1251.0 / 2048.0;
+                        break;
+                    case 71:
+                        arialCharacterWidth[i] = 1593.0 / 2048.0;
+                        break;
+                    case 72:
+                        arialCharacterWidth[i] = 1479.0 / 2048.0;
+                        break;
+                    case 73:
+                        arialCharacterWidth[i] = 569.0 / 2048.0;
+                        break;
                     case 74:
+                        arialCharacterWidth[i] = 1024.0 / 2048.0;
+                        break;
+                    case 75:
+                        arialCharacterWidth[i] = 1366.0 / 2048.0;
+                        break;
                     case 76:
+                        arialCharacterWidth[i] = 1139.0 / 2048.0;
+                        break;
+                    case 77:
+                        arialCharacterWidth[i] = 1706.0 / 2048.0;
+                        break;
+                    case 78:
+                        arialCharacterWidth[i] = 1479.0 / 2048.0;
+                        break;
+                    case 79:
+                        arialCharacterWidth[i] = 1593.0 / 2048.0;
+                        break;
+                    case 80:
+                        arialCharacterWidth[i] = 1366.0 / 2048.0;
+                        break;
+                    case 81:
+                        arialCharacterWidth[i] = 1593.0 / 2048.0;
+                        break;
+                    case 82:
+                        arialCharacterWidth[i] = 1479.0 / 2048.0;
+                        break;
+                    case 83:
+                        arialCharacterWidth[i] = 1366.0 / 2048.0;
+                        break;
                     case 84:
+                        arialCharacterWidth[i] = 1251.0 / 2048.0;
+                        break;
+                    case 85:
+                        arialCharacterWidth[i] = 1479.0 / 2048.0;
+                        break;
+                    case 86:
+                        arialCharacterWidth[i] = 1366.0 / 2048.0;
+                        break;
+                    case 87:
+                        arialCharacterWidth[i] = 1933.0 / 2048.0;
+                        break;
+                    case 88:
+                    case 89:
+                        arialCharacterWidth[i] = 1366.0 / 2048.0;
+                        break;
                     case 90:
+                        arialCharacterWidth[i] = 1251.0 / 2048.0;
+                        break;
+                    case 91:
+                    case 92:
+                    case 93:
+                        arialCharacterWidth[i] = 569.0 / 2048.0;
+                        break;
+                    case 94:
+                        arialCharacterWidth[i] = 961.0 / 2048.0;
+                        break;
                     case 95:
+                        arialCharacterWidth[i] = 1139.0 / 2048.0;
+                        break;
+                    case 96:
+                        arialCharacterWidth[i] = 682.0 / 2048.0;
+                        break;
                     case 97:
                     case 98:
+                        arialCharacterWidth[i] = 1139.0 / 2048.0;
+                        break;
                     case 99:
+                        arialCharacterWidth[i] = 1024.0 / 2048.0;
+                        break;
                     case 100:
                     case 101:
+                        arialCharacterWidth[i] = 1139.0 / 2048.0;
+                        break;
+                    case 102:
+                        arialCharacterWidth[i] = 569.0 / 2048.0;
+                        break;
                     case 103:
                     case 104:
+                        arialCharacterWidth[i] = 1139.0 / 2048.0;
+                        break;
+                    case 105:
+                    case 106:
+                        arialCharacterWidth[i] = 455.0 / 2048.0;
+                        break;
+                    case 107:
+                        arialCharacterWidth[i] = 1024.0 / 2048.0;
+                        break;
+                    case 108:
+                        arialCharacterWidth[i] = 455.0 / 2048.0;
+                        break;
+                    case 109:
+                        arialCharacterWidth[i] = 1706.0 / 2048.0;
+                        break;
                     case 110:
                     case 111:
                     case 112:
                     case 113:
+                        arialCharacterWidth[i] = 1139.0 / 2048.0;
+                        break;
+                    case 114:
+                        arialCharacterWidth[i] = 682.0 / 2048.0;
+                        break;
+                    case 115:
+                        arialCharacterWidth[i] = 1024.0 / 2048.0;
+                        break;
+                    case 116:
+                        arialCharacterWidth[i] = 569.0 / 2048.0;
+                        break;
                     case 117:
-                    case 121:
-                        arialCharacterWidth[i] = 0.5634;
+                        arialCharacterWidth[i] = 1139.0 / 2048.0;
                         break;
-                    case 43:
-                    case 60:
-                    case 61:
-                    case 62:
-                    case 70:
-                    case 126:
-                        arialCharacterWidth[i] = 0.6252;
+                    case 118:
+                        arialCharacterWidth[i] = 1024.0 / 2048.0;
                         break;
-                    case 38:
-                    case 65:
-                    case 66:
-                    case 69:
-                    case 72:
-                    case 75:
-                    case 78:
-                    case 80:
-                    case 82:
-                    case 83:
-                    case 85:
-                    case 86:
-                    case 88:
-                    case 89:
                     case 119:
-                        arialCharacterWidth[i] = 0.6876;
+                        arialCharacterWidth[i] = 1479.0 / 2048.0;
                         break;
-                    case 67:
-                    case 68:
-                    case 71:
-                    case 79:
-                    case 81:
-                        arialCharacterWidth[i] = 0.7494;
+                    case 120:
+                    case 121:
+                    case 122:
+                        arialCharacterWidth[i] = 1024.0 / 2048.0;
                         break;
-                    case 77:
-                    case 109:
-                    case 127:
-                        arialCharacterWidth[i] = 0.8118;
+                    case 123:
+                        arialCharacterWidth[i] = 684.0 / 2048.0;
                         break;
-                    case 37:
-                        arialCharacterWidth[i] = 0.936;
+                    case 124:
+                        arialCharacterWidth[i] = 532.0 / 2048.0;
                         break;
-                    case 64:
-                    case 87:
-                        arialCharacterWidth[i] = 1.0602;
+                    case 125:
+                        arialCharacterWidth[i] = 684.0 / 2048.0;
                         break;
+                    case 126:
+                        arialCharacterWidth[i] = 1196.0 / 2048.0;
+                        break;
+
+                    // Extended characters and French accents
+
+                    case 160:
+                        arialCharacterWidth[i] = 569.0 / 2048.0;
+                        break;
+                    case 169:
+                        arialCharacterWidth[i] = 1509.0 / 2048.0;
+                        break;
+                    case 171:
+                        arialCharacterWidth[i] = 1139.0 / 2048.0;
+                        break;
+                    case 174:
+                        arialCharacterWidth[i] = 1509.0 / 2048.0;
+                        break;
+                    case 176:
+                        arialCharacterWidth[i] = 819.0 / 2048.0;
+                        break;
+                    case 187:
+                        arialCharacterWidth[i] = 1139.0 / 2048.0;
+                        break;
+                    case 192:
+                    case 194:
+                    case 196:
+                        arialCharacterWidth[i] = 1366.0 / 2048.0;
+                        break;
+                    case 198:
+                        arialCharacterWidth[i] = 2048.0 / 2048.0;
+                        break;
+                    case 199:
+                        arialCharacterWidth[i] = 1479.0 / 2048.0;
+                        break;
+                    case 200:
+                    case 201:
+                    case 202:
+                    case 203:
+                        arialCharacterWidth[i] = 1366.0 / 2048.0;
+                        break;
+                    case 206:
+                    case 207:
+                        arialCharacterWidth[i] = 569.0 / 2048.0;
+                        break;
+                    case 212:
+                    case 214:
+                        arialCharacterWidth[i] = 1593.0 / 2048.0;
+                        break;
+                    case 217:
+                    case 219:
+                    case 220:
+                        arialCharacterWidth[i] = 1479.0 / 2048.0;
+                        break;
+                    case 224:
+                    case 226:
+                    case 228:
+                        arialCharacterWidth[i] = 1139.0 / 2048.0;
+                        break;
+                    case 230:
+                        arialCharacterWidth[i] = 1821.0 / 2048.0;
+                        break;
+                    case 231:
+                        arialCharacterWidth[i] = 1024.0 / 2048.0;
+                        break;
+                    case 232:
+                    case 233:
+                    case 234:
+                    case 235:
+                        arialCharacterWidth[i] = 1139.0 / 2048.0;
+                        break;
+                    case 238:
+                    case 239:
+                        arialCharacterWidth[i] = 569.0 / 2048.0;
+                        break;
+                    case 244:
+                    case 246:
+                        arialCharacterWidth[i] = 1139.0 / 2048.0;
+                        break;
+                    case 249:
+                    case 251:
+                    case 252:
+                        arialCharacterWidth[i] = 1139.0 / 2048.0;
+                        break;
+                    case 255:
+                        arialCharacterWidth[i] = 1024.0 / 2048.0;
+                        break;
+                    case 338:
+                        arialCharacterWidth[i] = 2048.0 / 2048.0;
+                        break;
+                    case 339:
+                        arialCharacterWidth[i] = 1933.0 / 2048.0;
+                        break;
+                    case 376:
+                        arialCharacterWidth[i] = 1366.0 / 2048.0;
+                        break;
+
+                    // Typographic punctuation and Euro symbol
+
+                    case 8211:
+                        arialCharacterWidth[i] = 1139.0 / 2048.0;
+                        break;
+                    case 8212:
+                        arialCharacterWidth[i] = 2048.0 / 2048.0;
+                        break;
+                    case 8216:
+                    case 8217:
+                        arialCharacterWidth[i] = 455.0 / 2048.0;
+                        break;
+                    case 8220:
+                    case 8221:
+                        arialCharacterWidth[i] = 682.0 / 2048.0;
+                        break;
+                    case 8230:
+                        arialCharacterWidth[i] = 2048.0 / 2048.0;
+                        break;
+                    case 8364:
+                        arialCharacterWidth[i] = 1139.0 / 2048.0;
+                        break;
+
                     default:
                         break;
                 }
@@ -1922,7 +2150,9 @@ namespace GSCLegendRendererPro.ProWindows
 
                     for (int i = 0; i < inText.Length; i++)
                     {
-                        j = Encoding.Default.GetBytes(inText.Substring(i, 1))[0];
+                        //Get unicode value of character and add its width to total width
+                        //Do not use Encoding.Default.GetBytes() which is french might return a different value for some characters, like é, è, à, etc.
+                        j = (int)inText[i];
                         if (j >= 32)
                         {
                             if (arialCharactersWidth.ContainsKey(j))
@@ -1931,7 +2161,9 @@ namespace GSCLegendRendererPro.ProWindows
                             }
                             else
                             {
-                                textWidth = textWidth + (fontSize * 1);
+                                //Fallback to average value
+                                double averageCharacterWidth = arialCharactersWidth.Values.Average();
+                                textWidth = textWidth + (fontSize * averageCharacterWidth);
                             }
 
                         }
