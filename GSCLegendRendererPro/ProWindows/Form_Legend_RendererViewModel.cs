@@ -4211,8 +4211,8 @@ namespace GSCLegendRendererPro.ProWindows
 
                     anchorPoint = new Tuple<double, double>(anchorPoint.Item1, anchorY - ySpacing); //New anchor point with proper move inside it
 
-                    //Edge case with blob
-                    if (lastElementType == Constants.Graphics.blob)
+                    //Edge case with centered anchored elements
+                    if (lastElementType == Constants.Graphics.blob || lastElementType.StartsWith(Constants.Graphics.point.Substring(0,4)))
                     {
                         //Move a bit higher
                         anchorPoint = new Tuple<double, double>(anchorPoint.Item1, anchorPoint.Item2 + pointElement.GetHeight());
@@ -4428,7 +4428,6 @@ namespace GSCLegendRendererPro.ProWindows
                         Coordinate2D symbolAnchor = GetAnchorPoint(currentElementObject, Anchor.CenterPoint);
                         double originalDescriptionAnchorX = newDescriptionElement.GetAnchorPoint().X;
                         PositionElement(newDescriptionElement, originalDescriptionAnchorX, symbolAnchor.Y, Anchor.CenterPoint);
-                        //double yDiff = newDescriptionElement.GetAnchorPoint().Y - centerAnchor.Y;
                         MoveElement(newDescriptionElement, originalDescriptionAnchorX - newDescriptionElement.GetAnchorPoint().X, 0, Anchor.LeftMidPoint);
                     }
                     else
