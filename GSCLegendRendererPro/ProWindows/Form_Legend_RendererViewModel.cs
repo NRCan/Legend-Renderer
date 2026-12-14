@@ -4304,7 +4304,8 @@ namespace GSCLegendRendererPro.ProWindows
                     if (currentElementName == Constants.Graphics.beach || currentElementName == Constants.Graphics.dunes ||
                         currentElementName == Constants.Graphics.landslide || currentElementName == Constants.Graphics.moraines)
                     {
-                        MoveElement(currentElementObject, (xSpacings.ELEMENT_WIDTH / 2.0) - currentElementObject.GetWidth() / 2.0, 0, Anchor.BottomLeftCorner);
+                        //These symbols are center center based, we need to replace them properly
+                        MoveElement(currentElementObject, (xSpacings.ELEMENT_WIDTH / 2.0) - currentElementObject.GetWidth() / 2.0, currentElementObject.GetHeight() / 2.0, Anchor.BottomLeftCorner);
                     }
 
                     //Set symbol
@@ -4421,7 +4422,20 @@ namespace GSCLegendRendererPro.ProWindows
                     Element newDescriptionElement = AddDescription(currentDescription, currentElementObject, anchorPoint, lastElementType, true, currentStyle2);
 
                     //Move lines in y axis else AddDescription doesn't align them properly
-                    MoveElement(newDescriptionElement, 0, -(currentElementObject.GetHeight() / 2.0), Anchor.TopLeftCorner);
+                    if (currentElementName == Constants.Graphics.beach || currentElementName == Constants.Graphics.dunes ||
+                        currentElementName == Constants.Graphics.landslide || currentElementName == Constants.Graphics.moraines)
+                    {
+                        Coordinate2D symbolAnchor = GetAnchorPoint(currentElementObject, Anchor.CenterPoint);
+                        double originalDescriptionAnchorX = newDescriptionElement.GetAnchorPoint().X;
+                        PositionElement(newDescriptionElement, originalDescriptionAnchorX, symbolAnchor.Y, Anchor.CenterPoint);
+                        //double yDiff = newDescriptionElement.GetAnchorPoint().Y - centerAnchor.Y;
+                        MoveElement(newDescriptionElement, originalDescriptionAnchorX - newDescriptionElement.GetAnchorPoint().X, 0, Anchor.LeftMidPoint);
+                    }
+                    else
+                    {
+                        MoveElement(newDescriptionElement, 0, -(currentElementObject.GetHeight() / 2.0), Anchor.TopLeftCorner);
+                    }
+                        
 
                     double descriptionHeight = newDescriptionElement.GetHeight();
                     if (descriptionHeight >= smallDescriptionHeightLine)
@@ -4618,6 +4632,9 @@ namespace GSCLegendRendererPro.ProWindows
                     {
                         Coordinate2D blobAnchor = GetAnchorPoint(currentElementObject, Anchor.CenterPoint);
                         PositionElement(newDescriptionElement, newDescriptionElement.GetAnchorPoint().X, blobAnchor.Y, Anchor.LeftMidPoint);
+
+                        //Reset original anchor
+                        currentElementObject.SetAnchor(Anchor.CenterPoint);
                     }
                 }
 
