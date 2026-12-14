@@ -4210,6 +4210,14 @@ namespace GSCLegendRendererPro.ProWindows
                     }
 
                     anchorPoint = new Tuple<double, double>(anchorPoint.Item1, anchorY - ySpacing); //New anchor point with proper move inside it
+
+                    //Edge case with blob
+                    if (lastElementType == Constants.Graphics.blob)
+                    {
+                        //Move a bit higher
+                        anchorPoint = new Tuple<double, double>(anchorPoint.Item1, anchorPoint.Item2 + pointElement.GetHeight());
+                    }
+
                     SetPointFromAnchorType(pointElement, anchorPoint, offset);
 
                     //Add measurement value label
