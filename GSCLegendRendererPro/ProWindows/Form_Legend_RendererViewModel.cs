@@ -4462,8 +4462,7 @@ namespace GSCLegendRendererPro.ProWindows
                     //Move on x axis smaller symbols and those that have a different anchor
                     if (currentElementName == Constants.Graphics.blob)
                     {
-                        //MoveElement(currentElementObject, (xSpacings.ELEMENT_WIDTH / 2.0), 0, Anchor.CenterPoint);
-                        PositionElement(currentElementObject, anchorPoint.Item1 + (xSpacings.ELEMENT_WIDTH / 2.0), anchorPoint.Item2, Anchor.CenterPoint);
+                        PositionElement(currentElementObject, anchorPoint.Item1 + (xSpacings.ELEMENT_WIDTH / 2.0), anchorPoint.Item2 - (currentElementObject.GetHeight() / 2.0), Anchor.CenterPoint);
                     }
 
                     //Symbolize
@@ -4515,9 +4514,7 @@ namespace GSCLegendRendererPro.ProWindows
                         //Normal polygon color and style filling
                         SetPolygonFill(currentElementObject, currentStyle1, false);
                     }
-
-                    
-
+              
                     //Add annotation or a marker in the middle if needed
                     if ((currentLabel1 != null && currentLabel1Style != string.Empty) || (currentStyle2 != null && currentStyle2 != string.Empty))
                     {
@@ -4592,10 +4589,8 @@ namespace GSCLegendRendererPro.ProWindows
 
                     }
 
-
                     //Add description and manage longer ones
                     Element newDescriptionElement = AddDescription(currentDescription, currentElementObject, new Tuple<double, double>(anchorPoint.Item1, currentElementObject.GetAnchorPoint().Y), currentElementName, false, currentStyle2);
-
 
                     double descriptionHeight = newDescriptionElement.GetHeight();
                     if (descriptionHeight > smallDescriptionHeight || 
