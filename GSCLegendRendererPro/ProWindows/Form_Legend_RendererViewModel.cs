@@ -4304,8 +4304,21 @@ namespace GSCLegendRendererPro.ProWindows
                     if (currentElementName == Constants.Graphics.beach || currentElementName == Constants.Graphics.dunes ||
                         currentElementName == Constants.Graphics.landslide || currentElementName == Constants.Graphics.moraines)
                     {
-                        //These symbols are center center based, we need to replace them properly
-                        MoveElement(currentElementObject, (xSpacings.ELEMENT_WIDTH / 2.0) - currentElementObject.GetWidth() / 2.0, currentElementObject.GetHeight() / 2.0, Anchor.BottomLeftCorner);
+                        if (lastElementType.StartsWith(Constants.Graphics.lineDouble.Substring(0,4)))
+                        {
+                            //These symbols are center center based, we need to replace them properly
+                            MoveElement(currentElementObject, (xSpacings.ELEMENT_WIDTH / 2.0) - currentElementObject.GetWidth() / 2.0, 0, Anchor.BottomLeftCorner);
+                        }
+                        else if (lastElementType == Constants.Graphics.blob && currentElementName != Constants.Graphics.moraines)
+                        {
+                            MoveElement(currentElementObject, (xSpacings.ELEMENT_WIDTH / 2.0) - currentElementObject.GetWidth() / 2.0, 0, Anchor.BottomLeftCorner);
+                        }
+                        else
+                        {
+                            //These symbols are center center based, we need to replace them properly
+                            MoveElement(currentElementObject, (xSpacings.ELEMENT_WIDTH / 2.0) - currentElementObject.GetWidth() / 2.0, currentElementObject.GetHeight() / 2.0, Anchor.BottomLeftCorner);
+                        }
+
                     }
 
                     //Set symbol
@@ -4483,7 +4496,15 @@ namespace GSCLegendRendererPro.ProWindows
                     //Move on x axis smaller symbols and those that have a different anchor
                     if (currentElementName == Constants.Graphics.blob)
                     {
-                        PositionElement(currentElementObject, anchorPoint.Item1 + (xSpacings.ELEMENT_WIDTH / 2.0), anchorPoint.Item2 - (currentElementObject.GetHeight() / 2.0), Anchor.CenterPoint);
+                        if (lastElementType.StartsWith(Constants.Graphics.heading1.Substring(0,4)) || lastElementType.StartsWith(Constants.Graphics.lineDouble.Substring(0, 4)) || lastElementType == Constants.Graphics.landslide)
+                        {
+                            PositionElement(currentElementObject, anchorPoint.Item1 + (xSpacings.ELEMENT_WIDTH / 2.0), anchorPoint.Item2 - (currentElementObject.GetHeight() / 2.0), Anchor.CenterPoint);
+                        }
+                        else
+                        {
+                            PositionElement(currentElementObject, anchorPoint.Item1 + (xSpacings.ELEMENT_WIDTH / 2.0), anchorPoint.Item2, Anchor.CenterPoint);
+                        }
+                        
                     }
 
                     //Symbolize
@@ -4582,11 +4603,13 @@ namespace GSCLegendRendererPro.ProWindows
                             }
 
                             //Set new anchor
-                            //offset = new Tuple<double, double>(offset.Item1, offset.Item2 - currentElementObject.GetHeight() / 2.0);
+                            if (lastElementType.StartsWith(Constants.Graphics.heading1.Substring(0, 4)) || lastElementType.StartsWith(Constants.Graphics.lineDouble.Substring(0, 4)) || lastElementType == Constants.Graphics.landslide)
+                            {
+                                offset = new Tuple<double, double>(offset.Item1, offset.Item2 - currentElementObject.GetHeight() / 2.0);
+                            }
                             SetPointFromAnchorType(symAreaPointElement, anchorPoint, offset);
 
                         }
-
 
                         //For a marker in the middle
                         if (currentStyle2 != null && markerSymbolDico != null && markerSymbolDico.Count > 0 && markerSymbolDico.ContainsKey(currentStyle2))
